@@ -31,6 +31,6 @@ School of Bioengineering and Food Technology
 Shoolini University, Solan, Himachal Pradesh, India  
 Email: vandanaguleria22@gmail.com
 
-On behalf of co-author **Parth Sharma**  
+On behalf of **Parth Sharma** (First Author) and **Vandana Guleria** (Corresponding Author)  
 School of Bioengineering and Food Technology  
 Shoolini University, Solan, Himachal Pradesh, India
