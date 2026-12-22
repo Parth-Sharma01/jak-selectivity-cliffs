@@ -34,7 +34,7 @@ Distribution-free uncertainty quantification provides a principled alternative t
 
 Here, we present a reproducible paired-selectivity workflow covering human JAK1−JAK2, TYK2−JAK2, and JAK1−TYK2 IC₅₀ datasets retrieved from ChEMBL [39, 40] and linked to UniProt accessions [41] (Fig. 1). Specifically, we: (1) compare direct selectivity modeling against indirect subtraction of single-target potency models across scaffold and document-disjoint splits; (2) benchmark six model families across three molecular representations with Y-randomization controls and fold-level significance tests; (3) quantify activity-cliff penalties, AD similarity decay, and conformal coverage collapse under literature shift, evaluating random-forest-normalized adaptive intervals as a mitigation; and (4) extract single-cut selectivity cliffs and recurrent R-group switches via matched molecular pair analysis (MMPA) [42] alongside SHapley Additive exPlanations (SHAP) [43, 44].
 
-![Figure 1. Editable workflow schematic of paired JAK1−JAK2, TYK2−JAK2, and JAK1−TYK2 selectivity curation, anti-leakage validation splits, multi-model benchmarking, conformal uncertainty calibration, applicability domain stratification, and matched molecular pair activity-cliff analysis.](../figures/fig1_workflow_schematic.svg)
+![Figure 1. Editable workflow schematic of paired JAK1−JAK2, TYK2−JAK2, and JAK1−TYK2 selectivity curation, anti-leakage validation splits, multi-model benchmarking, conformal uncertainty calibration, applicability domain stratification, and matched molecular pair activity-cliff analysis.](../figures/fig1_workflow_schematic.png)
 
 ---
 
@@ -67,7 +67,7 @@ Four five-fold cross-validation protocols assessed generalization under escalati
 
 ### 2.4 Models, Direct vs. Indirect Comparison, and Controls
 
-Six regressors were implemented with scikit-learn [48], XGBoost [49], and LightGBM [50]: Ridge (`α = 10.0`), ElasticNet (`α = 0.05`, `l1_ratio = 0.5`), RBF-kernel support vector regression (SVR [51], `C = 2.0`, `ε = 0.1`), Random Forest (RF [52], 250 trees, `min_samples_leaf = 2`), LightGBM (400 trees, learning rate 0.05, 31 leaves, column subsampling 0.7), and XGBoost (400 trees, learning rate 0.05, max depth 6, `λ = 2.0`). All six models ran on ECFP4 and Hybrid features; Ridge, SVR, RF, and LightGBM also ran on RDKit 2D alone.
+Six classical and gradient-boosted regressors were implemented with scikit-learn [48], XGBoost [49], and LightGBM [50]: Ridge (`α = 10.0`), ElasticNet (`α = 0.05`, `l1_ratio = 0.5`), RBF-kernel support vector regression (SVR [51], `C = 2.0`, `ε = 0.1`), Random Forest (RF [52], 250 trees, `min_samples_leaf = 2`), LightGBM (400 trees, learning rate 0.05, 31 leaves, column subsampling 0.7), and XGBoost (400 trees, learning rate 0.05, max depth 6, `λ = 2.0`). All six models ran on ECFP4 and Hybrid features; Ridge, SVR, RF, and LightGBM also ran on RDKit 2D alone. As a deep-learning baseline, we trained a PyTorch [53] residual multilayer perceptron (`ResMLP`: two residual blocks of width 256 with `LayerNorm`, `SiLU`, dropout 0.30, `AdamW`, cosine annealing, and 10% internal early stopping) across all three cohorts and all four validation splits using Hybrid features (descriptor values clipped to [−8, +8] after in-fold scaling).
 
 To test whether modeling ΔpIC₅₀ directly outperforms subtracting separate single-target models, XGBoost models were trained identically on scaffold and document-disjoint folds to predict (a) ΔpIC₅₀ directly and (b) pIC₅₀,A and pIC₅₀,B independently, computing p̂A − p̂B. Absolute prediction errors were compared per compound using paired two-sided Wilcoxon signed-rank tests. Chance correlation was excluded via Y-randomization (20 target permutations across the five scaffold folds). Fold-level differences between the best scaffold-split model and competing baselines were evaluated with paired *t*-tests.
 
@@ -206,6 +206,42 @@ Single-cut RDKit MMPA identified **1,020** JAK1−JAK2 selectivity cliffs (44 se
 ![Figure 6. Representative diverse single-cut matched molecular pair selectivity cliffs for JAK1−JAK2 IC₅₀ (*T*c ≥ 0.61), rendered from standardized ChEMBL structures. Arrows point toward the more JAK1-selective analog.](../figures/fig6_mmp_cliffs_jak1_jak2.png)
 
 ![Figure 7. Representative single-cut matched molecular pair selectivity cliffs for TYK2−JAK2 IC₅₀ (*T*c ≥ 0.67). Arrows point toward the more TYK2-selective analog.](../figures/fig7_mmp_cliffs_tyk2_jak2.png)
+
+### 3.6 Deep-Learning Crossover and 3D Structural Analysis of Flagship Cliffs
+
+Comparing the PyTorch `ResMLP` baseline against XGBoost revealed a clear interaction between dataset scale and distribution shift (Table 6; Fig. 9A). On in-domain random splits, XGBoost held a modest advantage on `JAK1−JAK2` (R² = 0.772 vs. `ResMLP` 0.757) and `TYK2−JAK2` (0.675 vs. 0.672). Under progressively stricter shifts on the larger cohorts, however, `ResMLP` pulled decisively ahead: on `JAK1−JAK2` (*n* = 3,296), `ResMLP` improved R² from 0.672 to **0.677** on scaffold splits, 0.544 to **0.572** on Butina cluster splits, and **0.227 to 0.335 (+0.108 R², RMSE 0.703 → 0.652)** on document-disjoint splits. On `JAK1−TYK2` (*n* = 2,029), `ResMLP` similarly boosted document-disjoint R² from **0.647 to 0.697 (RMSE 0.692 → 0.642)**. On the smaller `TYK2−JAK2` cohort (*n* = 1,188), regularized XGBoost remained slightly ahead across all three out-of-distribution splits (document-disjoint R² = 0.211 vs. 0.189).
+
+| Cohort | Split | XGBoost RMSE / R² | ResMLP (PyTorch) RMSE / R² | ΔR² (ResMLP − XGB) |
+|---|---|---:|---:|---:|
+| JAK1−JAK2 (*n* = 3,296) | Random | **0.382 / 0.772** | 0.394 / 0.757 | −0.015 |
+| JAK1−JAK2 (*n* = 3,296) | Scaffold | 0.458 / 0.672 | **0.454 / 0.677** | +0.005 |
+| JAK1−JAK2 (*n* = 3,296) | Butina Cluster | 0.540 / 0.544 | **0.523 / 0.572** | +0.028 |
+| JAK1−JAK2 (*n* = 3,296) | Document-Disjoint | 0.703 / 0.227 | **0.652 / 0.335** | **+0.108** |
+| TYK2−JAK2 (*n* = 1,188) | Random | **0.448 / 0.675** | 0.449 / 0.672 | −0.003 |
+| TYK2−JAK2 (*n* = 1,188) | Scaffold | **0.514 / 0.571** | 0.521 / 0.559 | −0.012 |
+| TYK2−JAK2 (*n* = 1,188) | Document-Disjoint | **0.697 / 0.211** | 0.707 / 0.189 | −0.022 |
+| JAK1−TYK2 (*n* = 2,029) | Scaffold | **0.534 / 0.790** | 0.550 / 0.777 | −0.013 |
+| JAK1−TYK2 (*n* = 2,029) | Document-Disjoint | 0.692 / 0.647 | **0.642 / 0.697** | **+0.050** |
+
+*Table 6. Out-of-fold comparison of XGBoost and PyTorch `ResMLP` (Hybrid features) across validation splits and cohort sizes.*
+
+To connect 2D MMPA cliffs to physical 3D geometry, we generated 30-conformer ETKDGv3 ensembles [54] minimized with MMFF94 [55] for seven flagship cliff pairs, aligned the lowest-energy conformers with RDKit Open3DAlign (O3A), and computed 3D molecular volume, Gasteiger dipole magnitude, and 3D shape Tanimoto similarity (Table 7; Fig. 9B). In parallel, querying RCSB PDB identified ultra-high-resolution human JH1 crystal structures—JAK1 ([PDB 6N7A](https://www.rcsb.org/structure/6N7A), 1.33 Å), JAK2 ([PDB 8BXH](https://www.rcsb.org/structure/8BXH), 1.30 Å), and TYK2 ([PDB 3LXP](https://www.rcsb.org/structure/3LXP), 1.65 Å)—whose canonical UniProt JH1 catalytic domains share 56.2% (JAK1 vs. JAK2), 52.4% (TYK2 vs. JAK2), and 59.5% (JAK1 vs. TYK2) pairwise global sequence identity.
+
+The 3D conformer metrics separated **isosteric directional switches** from **bulk steric/electrostatic switches**. The `JAK1−JAK2` pyrazole nitrogen walk (`3-pyrazolyl → 4-pyrazolyl`, **ΔΔpIC₅₀ = +2.49**) changed molecular volume by only **+0.1 Å³** and dipole magnitude by **+0.07 D** while maintaining **3D shape Tanimoto = 0.845** (`O3A RMSD = 0.259 Å`), indicating that selectivity arises from local hydrogen-bond vector orientation rather than steric clash. Likewise, `p-Cl → p-CN` (**ΔΔ = +2.52**) altered volume by just **+3.3 Å³** (`O3A RMSD = 0.218 Å`). By contrast, all three `TYK2−JAK2` flagship cliffs involved substantial steric or electrostatic perturbations: `hexafluoro-iPr → p-CF3-Bn` (**ΔV = +40.1 Å³**, **Δμ = +2.39 D**), `sultam → 3-OH-azetidine` (**ΔV = −23.7 Å³**, **Δμ = −2.54 D**, `3D shape Tc = 0.336`), and `N-Et-pyr → NH-pyr` (**ΔV = −34.1 Å³**).
+
+| Cohort | R-Group Switch (A → B) | ΔΔpIC₅₀ | ΔVol (Å³) | ΔDipole (D) | 3D Shape Tc | O3A RMSD (Å) |
+|---|---|---:|---:|---:|---:|---:|
+| JAK1−JAK2 | `p-Cl → p-CN` | +2.52 | +3.3 | +0.16 | 0.511 | 0.218 |
+| JAK1−JAK2 | `3-pyrazolyl → 4-pyrazolyl` | +2.49 | **+0.1** | **+0.07** | **0.845** | 0.259 |
+| JAK1−JAK2 | `cyanopropyl → m-cyanobenzyl` | +4.36 | +55.2 | +1.60 | 0.493 | 0.628 |
+| JAK1−JAK2 | `5-Br-pyr → MeSO₂NH-py` | +3.23 | +48.3 | +2.23 | 0.452 | 0.572 |
+| TYK2−JAK2 | `hexafluoro-iPr → p-CF₃-Bn` | +3.02 | +40.1 | +2.39 | 0.532 | 0.559 |
+| TYK2−JAK2 | `sultam → 3-OH-azetidine` | +2.03 | −23.7 | −2.54 | 0.336 | 0.262 |
+| TYK2−JAK2 | `N-Et-pyr → NH-pyr` | +1.97 | −34.1 | +0.47 | 0.599 | 0.332 |
+
+*Table 7. Three-dimensional ETKDGv3/MMFF94 conformer perturbation metrics across seven flagship MMPA selectivity cliff pairs.*
+
+![Figure 9. Deep-learning baseline comparison and 3D structural perturbation analysis. (A) Five-fold out-of-fold R² for PyTorch `ResMLP` versus XGBoost across Random, Scaffold, Butina Cluster, and Document-Disjoint splits, highlighting `ResMLP` gains under literature shift at larger sample size (+0.108 R² on `JAK1−JAK2`). (B) Absolute 3D MMFF94 volume change versus Gasteiger dipole shift across seven flagship MMPA cliff pairs (marker area proportional to ΔΔpIC₅₀).](../figures/fig9_dl_vs_xgb_and_3d_cliffs.png)
 
 ---
 
@@ -352,3 +388,9 @@ The authors declare no competing financial or non-financial interests.
 [51] Cortes C, Vapnik V (1995) Support-vector networks. *Mach Learn* 20(3):273–297. https://doi.org/10.1007/BF00994018
 
 [52] Breiman L (2001) Random forests. *Mach Learn* 45(1):5–32. https://doi.org/10.1023/A:1010933404324
+
+[53] Paszke A, Gross S, Massa F, Lerer A, Bradbury J, Chanan G, et al. (2019) PyTorch: an imperative style, high-performance deep learning library. *Adv Neural Inf Process Syst* 32:8024–8035.
+
+[54] Riniker S, Landrum GA (2015) Better informed distance geometry: using what we know to improve conformation generation. *J Chem Inf Model* 55(12):2562–2574. https://doi.org/10.1021/acs.jcim.5b00654
+
+[55] Halgren TA (1996) Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94. *J Comput Chem* 17(5–6):490–519. https://doi.org/10.1002/(SICI)1096-987X(199604)17:5/6<490::AID-JCC1>3.0.CO;2-P

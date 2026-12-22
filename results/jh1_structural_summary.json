@@ -1,0 +1,76 @@
+{
+  "JAK1": {
+    "uniprot": "P23458",
+    "top_structures": [
+      {
+        "pdb_id": "6N7A",
+        "resolution_A": 1.33,
+        "title": "Structure of the human JAK1 kinase domain with compound 39"
+      },
+      {
+        "pdb_id": "10PI",
+        "resolution_A": 1.54,
+        "title": "JAK1 kinase (JH1 domain) in complex with povorcitinib"
+      },
+      {
+        "pdb_id": "6N77",
+        "resolution_A": 1.64,
+        "title": "Structure of the human JAK1 kinase domain with compound 15"
+      }
+    ],
+    "jh1_range": "875-1153",
+    "jh1_desc": "Protein kinase 2",
+    "jh1_len": 279
+  },
+  "JAK2": {
+    "uniprot": "O60674",
+    "top_structures": [
+      {
+        "pdb_id": "8BXH",
+        "resolution_A": 1.3,
+        "title": "Crystal structure of JAK2 JH1 in complex with momelotinib"
+      },
+      {
+        "pdb_id": "7LL4",
+        "resolution_A": 1.31,
+        "title": "High-resolution crystal structure of human JAK2 kinase domain (JH1) bound to PN5-114."
+      },
+      {
+        "pdb_id": "3UGC",
+        "resolution_A": 1.34,
+        "title": "Structural basis of Jak2 inhibition by the type II inhibtor NVP-BBT594"
+      }
+    ],
+    "jh1_range": "849-1124",
+    "jh1_desc": "Protein kinase 2",
+    "jh1_len": 276
+  },
+  "TYK2": {
+    "uniprot": "P29597",
+    "top_structures": [
+      {
+        "pdb_id": "3LXP",
+        "resolution_A": 1.65,
+        "title": "Structural and Thermodynamic Characterization of the TYK2 and JAK3 Kinase Domains in Complex with CP-690550 and CMP-6"
+      },
+      {
+        "pdb_id": "8S99",
+        "resolution_A": 1.71,
+        "title": "Crystal structure of the TYK2 pseudokinase domain in complex with compound 11"
+      },
+      {
+        "pdb_id": "4WOV",
+        "resolution_A": 1.8,
+        "title": "CRYSTAL STRUCTURE OF TYROSINE KINASE 2 JH2 (PSEUDO KINASE DOMAIN) COMPLEXED WITH BMS-066 AKA 2-METHOXY-N-({6-[3-METHYL-7-(METHYLAMINO)-3,5,8,10-TETRAAZATRICYCLO[7.3.0.0, 6]DODECA-1(9),2(6),4,7,11-PENTAEN-11-YL]PYRIDIN-2-YL}METHY L)ACETAMIDE"
+      }
+    ],
+    "jh1_range": "897-1176",
+    "jh1_desc": "Protein kinase 2",
+    "jh1_len": 280
+  },
+  "jh1_sequence_identity_pct": {
+    "JAK1_JAK2": 56.2,
+    "TYK2_JAK2": 52.4,
+    "JAK1_TYK2": 59.5
+  }
+}
