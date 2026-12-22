@@ -1,0 +1,14 @@
+{
+  "JAK1": {
+    "uniprot": "P23458",
+    "target_chembl_id": "CHEMBL2835"
+  },
+  "JAK2": {
+    "uniprot": "O60674",
+    "target_chembl_id": "CHEMBL2971"
+  },
+  "TYK2": {
+    "uniprot": "P29597",
+    "target_chembl_id": "CHEMBL3553"
+  }
+}

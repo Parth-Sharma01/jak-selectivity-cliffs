@@ -1,0 +1,80 @@
+{
+  "JAK1_JAK2_IC50": {
+    "pair_key": "JAK1_JAK2_IC50",
+    "n_compounds": 3296,
+    "n_scaffolds": 1142,
+    "n_cliff_compounds": 849,
+    "n_cliff_pairs": 1379,
+    "max_sali": 125.37255952508977,
+    "best_scaffold_hybrid_model": "XGBoost",
+    "y_rand_r2_mean": -0.19113478743161855,
+    "y_rand_r2_std": 0.016198320889837116,
+    "y_rand_r2_max": -0.1634589896580141,
+    "stat_tests": {
+      "XGBoost_vs_Ridge": {
+        "mean_RMSE_diff": 0.03644083308621767,
+        "paired_t": 4.280579520135991,
+        "p_value": 0.012841746753437503
+      },
+      "XGBoost_vs_ElasticNet": {
+        "mean_RMSE_diff": 0.16051352820641274,
+        "paired_t": 4.187549354540611,
+        "p_value": 0.01383381310973668
+      },
+      "XGBoost_vs_SVR": {
+        "mean_RMSE_diff": 0.027185684374090413,
+        "paired_t": 1.0852180314681454,
+        "p_value": 0.33885442181115866
+      },
+      "XGBoost_vs_RandomForest": {
+        "mean_RMSE_diff": 0.04278109048491334,
+        "paired_t": 2.9740418598558778,
+        "p_value": 0.04097986410493015
+      },
+      "XGBoost_vs_LightGBM": {
+        "mean_RMSE_diff": 0.041435547647848535,
+        "paired_t": 1.781603757935292,
+        "p_value": 0.14940479266205517
+      }
+    }
+  },
+  "TYK2_JAK2_IC50": {
+    "pair_key": "TYK2_JAK2_IC50",
+    "n_compounds": 1188,
+    "n_scaffolds": 493,
+    "n_cliff_compounds": 343,
+    "n_cliff_pairs": 732,
+    "max_sali": 144.23591484604506,
+    "best_scaffold_hybrid_model": "XGBoost",
+    "y_rand_r2_mean": -0.2751880191662906,
+    "y_rand_r2_std": 0.04557684445081372,
+    "y_rand_r2_max": -0.19945552662291255,
+    "stat_tests": {
+      "XGBoost_vs_Ridge": {
+        "mean_RMSE_diff": 0.02573741258163782,
+        "paired_t": 1.7950099997572737,
+        "p_value": 0.14709013273448446
+      },
+      "XGBoost_vs_ElasticNet": {
+        "mean_RMSE_diff": 0.12769194334638473,
+        "paired_t": 9.50488226468442,
+        "p_value": 0.0006838757909488303
+      },
+      "XGBoost_vs_SVR": {
+        "mean_RMSE_diff": 0.006412164303964507,
+        "paired_t": 1.0675173691031352,
+        "p_value": 0.3458832208271898
+      },
+      "XGBoost_vs_RandomForest": {
+        "mean_RMSE_diff": 0.018601214239498697,
+        "paired_t": 2.0983698888094993,
+        "p_value": 0.10384421910073348
+      },
+      "XGBoost_vs_LightGBM": {
+        "mean_RMSE_diff": 0.015159933115080505,
+        "paired_t": 2.389052138038824,
+        "p_value": 0.07524520676037345
+      }
+    }
+  }
+}

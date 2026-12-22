@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, curated datasets, or manuscript analysis, please cite it as below."
+title: "Scaffold-Aware Machine Learning, Conformal Uncertainty, and Matched Molecular Pair Analysis of Selectivity Activity Cliffs in JAK1/JAK2 and TYK2/JAK2 Inhibitors"
+authors:
+  - family-names: Sharma
+    given-names: Parth
+    affiliation: "School of Bioengineering and Food Technology, Shoolini University, Solan, Himachal Pradesh, India"
+  - family-names: Guleria
+    given-names: Vandana
+    email: vandanaguleria22@gmail.com
+    affiliation: "School of Bioengineering and Food Technology, Shoolini University, Solan, Himachal Pradesh, India"
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/Parth-Sharma01/jak-selectivity-cliffs"
+keywords:
+  - Janus kinase selectivity
+  - activity cliffs
+  - matched molecular pair analysis
+  - conformal prediction
+  - scaffold split validation
+  - applicability domain
+  - QSAR

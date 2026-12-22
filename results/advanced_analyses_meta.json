@@ -1,0 +1,17 @@
+{
+  "JAK1_JAK2_IC50": {
+    "n": 3296,
+    "n_docs": 154,
+    "n_cliff": 849
+  },
+  "TYK2_JAK2_IC50": {
+    "n": 1188,
+    "n_docs": 111,
+    "n_cliff": 343
+  },
+  "JAK1_TYK2_IC50": {
+    "n": 2029,
+    "n_docs": 131,
+    "n_cliff": 808
+  }
+}

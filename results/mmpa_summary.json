@@ -1,0 +1,16 @@
+{
+  "JAK1_JAK2_IC50": {
+    "n_cliff_mmps_ge_1": 1020,
+    "n_cliff_mmps_ge_2": 44,
+    "n_recurrent_transforms": 459,
+    "max_dd_pAct": 4.356,
+    "max_sali": 121.78
+  },
+  "TYK2_JAK2_IC50": {
+    "n_cliff_mmps_ge_1": 1170,
+    "n_cliff_mmps_ge_2": 209,
+    "n_recurrent_transforms": 63,
+    "max_dd_pAct": 3.249,
+    "max_sali": 144.24
+  }
+}

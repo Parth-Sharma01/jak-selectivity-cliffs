@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+data/activities_*.json
+data/target_*.json
+data/_tmp_*.json
+.DS_Store
+Thumbs.db
